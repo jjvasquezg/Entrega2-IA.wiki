@@ -1,18 +1,13 @@
-# Informe Técnico: Análisis de Dataset de Precios de Laptops
 
-> **Nota**: Se han aplicado ajustes de formato y redacción para mayor claridad, **sin alterar la información importante** (métricas, cifras, correlaciones, conclusiones clave).
+# 1) Análisis preliminar del problema
 
----
-
-## 1) Análisis preliminar del problema
-
-### a) Tipo de problema y *target*
+## a) Tipo de problema y *target*
 
 - **Target (variable objetivo)**: `Price_euros` (detectada como la última columna y con semántica clara de “precio”).
 - **Tipo de problema**: **Regresión**.
 - **Justificación**: `Price_euros` es **numérica continua** con **791 valores distintos** en **1303 filas**; no corresponde a clases discretas sino a un valor monetario a predecir.
 
-### b) Tipos de variables
+## b) Tipos de variables
 
 *(Con base en los `dtypes` y el contenido; en algunos casos requieren limpieza para modelado.)*
 
@@ -32,7 +27,7 @@
 
 > **Nota**: los conteos de cardinalidad (p. ej., `Company`: **19**, `TypeName`: **6**, `OpSys`: **9**) se muestran en las tablas exploradas.
 
-### c) Protocolo de adquisición / generación de datos
+## c) Protocolo de adquisición / generación de datos
 
 Este dataset pertenece a la familia de **“Laptop Price”** usados con frecuencia en Kaggle/Repos, con columnas como `Company`, `TypeName`, `Inches`, `ScreenResolution`, `Cpu`, `Ram`, `Memory`, `Gpu`, `OpSys`, `Weight`, `Price_euros`.  
 En estas referencias públicas se indica que **proviene de listados de productos de e-commerce** (entradas de catálogo) y que existen versiones “uncleaned/cleaned”: conjuntos **raspados** de una tienda online y luego **limpiados/procesados por la comunidad** (tipos, unidades, combinación de memorias, etc.).
@@ -43,11 +38,11 @@ En estas referencias públicas se indica que **proviene de listados de productos
 
 ---
 
-## 2) EDA (Exploratory Data Analysis)
+# 2) EDA (Exploratory Data Analysis)
 
 El análisis exploratorio de datos (EDA) fue realizado sobre el dataset proporcionado. A continuación se presentan los hallazgos clave, acompañados por las figuras generadas.
 
-### Distribuciones y Estadísticos Descriptivos
+## Distribuciones y Estadísticos Descriptivos
 
 ![Distribuciones numéricas](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_1.png)
 
@@ -58,7 +53,7 @@ El análisis exploratorio de datos (EDA) fue realizado sobre el dataset proporci
 - **ScreenHeigth**: picos en 768px y 1080px.
 - **Price_euros**: distribución sesgada a la izquierda, concentrada entre 200–2000€ con algunos valores por fuera del umbral.
 
-### Distribución de Variables Categóricas
+## Distribución de Variables Categóricas
 
 ![Distribución Company](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_2.png)
 
@@ -74,7 +69,7 @@ El análisis exploratorio de datos (EDA) fue realizado sobre el dataset proporci
 
 Estas variables categóricas son clave para codificación (one-hot, target encoding) en tareas de ML.
 
-### Correlaciones entre Variables Numéricas
+## Correlaciones entre Variables Numéricas
 
 ![Matriz de correlación](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_5.png)
 
@@ -83,7 +78,7 @@ Estas variables categóricas son clave para codificación (one-hot, target encod
 
 Implicación: Variables como RAM y resolución son buenos candidatos para modelos predictivos.
 
-### Relación entre Predictoras y Precio (Target)
+## Relación entre Predictoras y Precio (Target)
 
 ![Precio vs RAM](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_6.png)
 
@@ -97,7 +92,7 @@ Implicación: Variables como RAM y resolución son buenos candidatos para modelo
 
 - Relación poco clara; modelos costosos existen tanto en segmentos livianos como pesados.
 
-### Promedios y resumen estadístico
+## Promedios y resumen estadístico
 
 ![Promedio por marcas](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_9.png)
 
@@ -110,7 +105,7 @@ Esto respalda que la **marca** es un fuerte diferenciador en el precio.
 
 - Variables estádisticas generadas por el script.
 
-### Calidad de Datos y Preprocesamiento
+## Calidad de Datos y Preprocesamiento
 
 - No se encontraron **valores faltantes**.
 - Columnas como **Memory, Cpu, Gpu, ScreenResolution** requieren normalización y parseo.
@@ -119,9 +114,9 @@ Este análisis establece las bases para una modelización efectiva y guía decis
 
 ---
 
-## 6) Validación: K-Fold y LOOCV
+# 6) Validación: K-Fold y LOOCV
 
-### K-Fold Cross-Validation
+## K-Fold Cross-Validation
 
 **Qué es**: se divide el dataset en **K** partes (*folds*). Se entrena **K** veces, cada vez dejando un fold para validación y usando los **K-1** restantes para entrenamiento; se **promedian métricas**.
 
@@ -133,7 +128,7 @@ Este análisis establece las bases para una modelización efectiva y guía decis
 **Desventajas**:
 - Mayor **costo computacional** que un único split.
 
-### Leave-One-Out CV (LOOCV)
+## Leave-One-Out CV (LOOCV)
 
 **Qué es**: caso límite de K-Fold con **K = N** (**1303 folds** aquí). En cada iteración se entrena con **N-1** instancias y valida con **1**.
 
@@ -144,27 +139,14 @@ Este análisis establece las bases para una modelización efectiva y guía decis
 - Muy **costoso** (entrenar ~**1303** veces).
 - **Alta varianza** en la estimación de error para modelos inestables; diferencia pequeña en *sets* grandes frente a K-Fold (p. ej., **K=5** o **10**).
 
-### ¿Aplicables al dataset?
+## ¿Aplicables al dataset?
 
 - **Sí**. Con ~**1303** filas y mezcla de variables limpias/derivadas, **K-Fold (K=5 o 10)** es **altamente recomendable** para comparar modelos/hiperparámetros.  
 - **LOOCV** es posible pero **poco práctico** por costo y **no suele mejorar** la estimación respecto a **K=10**.
 
-### Beneficios frente a esquema tradicional (train/val/test)
+## Beneficios frente a esquema tradicional (train/val/test)
 
 - Menor **dependencia del azar** de un único split.
 - **Mejor uso** del tamaño muestral **moderado** (**1303 filas**) para entrenar y validar.
 - Facilita **tuning** y comparación de modelos con **métricas promedio y desviaciones** (conclusiones más robustas).
-
-> Aun así, conviene **reservar un *test hold-out* final** (p. ej., **15–20%**) **no tocado** durante el *tuning* para reportar el rendimiento **fuera de muestra**.
-
----
-
-### Checklist rápido (opcional)
-
-- [ ] Crear variables derivadas: `Ram_GB`, `Weight_kg`, `ScreenWidth`, `ScreenHeight`, `Touchscreen`.  
-- [ ] Parsear `Memory` a `SSD_GB`, `HDD_GB`, `Flash_GB`, `Hybrid_GB`.  
-- [ ] Descomponer `Cpu`/`Gpu` (marca, familia, frecuencia).  
-- [ ] Tratar `Company`, `TypeName`, `OpSys` (one-hot/target).  
-- [ ] Evaluar **log(Price_euros)**.  
-- [ ] Validar con **K-Fold (5 o 10)** y reservar **test hold-out (15–20%)**.
 
