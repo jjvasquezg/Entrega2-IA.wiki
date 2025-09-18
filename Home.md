@@ -45,57 +45,77 @@ En estas referencias públicas se indica que **proviene de listados de productos
 
 ## 2) EDA (Exploratory Data Analysis)
 
-Todas las tablas y gráficas fueron generadas anteriormente. A continuación, las **lecturas clave**:
+El análisis exploratorio de datos (EDA) fue realizado sobre el dataset proporcionado. A continuación se presentan los hallazgos clave, acompañados por las figuras generadas.
 
-### Distribuciones & estadísticos
+### Distribuciones y Estadísticos Descriptivos
 
-- **`Price_euros`**: distribución **sesgada a la derecha** (cola larga), con mayoría entre **~500–1500 €**.  
-  → Sugiere que **modelos robustos a outliers** o **transformaciones** (p. ej., **log-precio**) podrían ayudar.
+![Distribuciones numéricas](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_1.png)
 
-- **`Inches`**: picos en **13.3”**, **14”**, **15.6”** y **17.3”**, consistente con el mercado.
+- **Inches**: picos en 13.3", 14", 15.6" y 17.3", consistente con la oferta comercial.
+- **Ram_GB**: predominancia de 8GB, 4GB y 16GB.
+- **Weight_kg**: concentración en torno a 1.3–2.6 kg, con algunos outliers.
+- **ScreenWidth**: picos en 1366px y 1920px.
+- **ScreenHeigth**: picos en 768px y 1080px.
+- **Price_euros**: distribución sesgada a la izquierda, concentrada entre 200–2000€ con algunos valores por fuera del umbral.
 
-- **Categóricas**:  
-  - **`Company`**: dominan **Dell** y **Lenovo**, luego **HP**, **Asus**, **Acer**.  
-  - **`TypeName`**: predominan **Notebook** y **Gaming/Ultrabook**.  
-  - **`ScreenResolution`**: muy frecuente **Full HD 1920×1080**; hay variación a **1366×768** y resoluciones **2K/4K**.  
-  - **`Ram`** (como texto): modos en **8GB**, **4GB**, **16GB** (por eso se pasó a `Ram_GB`).
+### Distribución de Variables Categóricas
 
-> **Aporte para ML**: conocer **moda/variabilidad** permite elegir estrategias de **codificación** (one-hot/target encoding), tratamiento de **outliers** y **transformaciones**.
+![Distribución Company](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_2.png)
 
-### Correlaciones (numéricas)
+- **Company**: dominan Dell y Lenovo, seguidos por HP, Asus y Acer.
 
-Con variables “limpias” derivadas:
+![Distribución TypeName](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_3.png)
 
-- **Corr(`Price_euros`, `Ram_GB`) ≈ 0.74** → la **RAM** es un **fuerte predictor** del precio.  
-- **Corr(`Price_euros`, `ScreenWidth`) ≈ 0.56** y con **`ScreenHeight` ≈ 0.55** → mayor **resolución** suele asociarse a mayor **precio**.  
-- **Corr(`Price_euros`, `Weight_kg`) ≈ 0.21** → señal **débil** (equipos más pesados a veces son *workstation* más caras, pero también hay *gaming* livianos costosos).  
-- `Inches` tiene relación **más débil** que la resolución; el **tamaño por sí solo** no determina el precio, la **resolución** sí.
+- **TypeName**: predominan Notebook, Gaming y Ultrabook.
 
-> **Aporte para ML**: guía **selección de variables** y **feature engineering**. Por ejemplo, extraer **ancho/alto** de pantalla y *flag* **Touchscreen** tiene más sentido que usar solo `Inches`.
+![Distribución OpSys](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_4.png)
 
-### Relación predictoras ↔ *target*
+- **OpSys**: Windows 10 domina, seguido por No OS y MacOS.
 
-- **`Price_euros` vs `Ram_GB`**: clara **tendencia creciente** por escalones (8→16→32 GB).  
-- **`Price_euros` vs `ScreenWidth`**: **tendencia positiva**; resoluciones **2560** y **3840** suelen tener precios altos.  
-- **`Price_euros` vs `Weight_kg`**: patrón **difuso** (mezcla de segmentos).
+Estas variables categóricas son clave para codificación (one-hot, target encoding) en tareas de ML.
 
-### Medias por categoría
+### Correlaciones entre Variables Numéricas
 
-- **Por `Company`**: marcas como **Apple**, **Razer**, **MSI** tienden a **medias de precio más altas** que marcas de entrada.  
-- **Por `TypeName`**: **Workstation** y **Gaming** con medias mayores que **Notebook**.  
-- **Por `Ram_GB`**: crecimiento **monótono** del precio con la RAM.
+![Matriz de correlación](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_5.png)
 
-> **Aporte para ML**: confirma que **RAM**, **resolución de pantalla** y **tipo/marca** son fuertes candidatos; sugiere **codificación categórica cuidadosa** (alta cardinalidad en `Cpu`, `Gpu`, `Product`) y **descomposición** (marca/familia/modelo/frecuencia).
+- **RAM (0.74)** y **resolución (ScreenWidth 0.56, ScreenHeight 0.55)** tienen alta correlación con el precio.
+- **Weight_kg (0.21)** y **Inches (0.23)** tienen correlaciones débiles, indicando una relación menos directa.
 
-### Calidad de datos / faltantes
+Implicación: Variables como RAM y resolución son buenos candidatos para modelos predictivos.
 
-Se generó una tabla de **valores faltantes por columna**. *(En esta versión no hay grandes huecos, pero `Memory`, `Cpu`, `Gpu` y `ScreenResolution` requieren **normalización**).*
+### Relación entre Predictoras y Precio (Target)
 
-**Recomendaciones de preprocesamiento**:
-- Parsear **`Memory`** → `SSD_GB`, `HDD_GB`, `Flash_GB`, `Hybrid_GB`.  
-- Parsear **`Cpu/Gpu`** → **marca**, **familia** y **frecuencia** (numérica).  
-- **One-hot/Target encoding** para `Company`, `TypeName`, `OpSys`.  
-- *(Opcional)* transformar **`log(Price_euros)`** para estabilizar varianza.
+![Precio vs RAM](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_6.png)
+
+- Tendencia escalonada: mayor RAM → mayor precio.
+
+![Precio vs ScreenWidth](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_7.png)
+
+- Resoluciones mayores (2560, 2880, 3840) están asociadas a precios elevados.
+
+![Precio vs Peso](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_8.png)
+
+- Relación poco clara; modelos costosos existen tanto en segmentos livianos como pesados.
+
+### Promedios y resumen estadístico
+
+![Promedio por marcas](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_9.png)
+
+- **Apple, Razer, MSI** presentan los precios medios más altos.
+- **Acer, Lenovo, HP** tienen precios más bajos en promedio.
+
+Esto respalda que la **marca** es un fuerte diferenciador en el precio.
+
+![Resumen Estadístico](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_10.png)
+
+- Variables estádisticas generadas por el script.
+
+### Calidad de Datos y Preprocesamiento
+
+- No se encontraron **valores faltantes**.
+- Columnas como **Memory, Cpu, Gpu, ScreenResolution** requieren normalización y parseo.
+
+Este análisis establece las bases para una modelización efectiva y guía decisiones de limpieza, transformación y selección de variables.
 
 ---
 
