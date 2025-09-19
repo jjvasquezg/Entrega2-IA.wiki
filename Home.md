@@ -199,11 +199,11 @@ El modelo ajustaría la predicción en función de las características:
 
 - RAM (ej. subir de 16GB → 32GB): El precio aumentaría, ya que se vio una relación casi monótona entre RAM y precio.
 
-- Pantalla (ej. 1920x1080 → 3840x2160 4K): El precio subiría de forma significativa, porque tu análisis mostró fuerte correlación entre resolución y precio.
+- Pantalla (ej. 1920x1080 → 3840x2160): El precio subiría de forma significativa, porque el análisis mostró fuerte correlación entre resolución y precio.
 
-- Marca (ej. Dell → Apple o Razer): El precio se dispararía, incluso sin cambiar especificaciones técnicas, porque la marca influye en el valor medio.
+- Marca (ej. Dell → Razer): El precio se dispararía, incluso sin cambiar especificaciones técnicas, porque la marca influye en el valor medio.
 
-- Peso (ej. 2.5kg → 1.3kg ultrabook): El impacto sería pequeño, pero los equipos más ligeros con especificaciones altas suelen ser más caros (ej. ultrabooks premium).
+- Peso (ej. 2.5kg → 1.3kg): El impacto sería pequeño, pero los equipos más ligeros con especificaciones altas suelen ser más caros (ej. ultrabooks premium).
 
 # 6) Validación: K-Fold y LOOCV
 
