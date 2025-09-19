@@ -30,11 +30,11 @@
 ## c) Protocolo de adquisición / generación de datos
 
 Este dataset pertenece a la familia de **“Laptop Price”** usados con frecuencia en Kaggle/Repos, con columnas como `Company`, `TypeName`, `Inches`, `ScreenResolution`, `Cpu`, `Ram`, `Memory`, `Gpu`, `OpSys`, `Weight`, `Price_euros`.  
-En estas referencias públicas se indica que **proviene de listados de productos de e-commerce** (entradas de catálogo) y que existen versiones “uncleaned/cleaned”: conjuntos **raspados** de una tienda online y luego **limpiados/procesados por la comunidad** (tipos, unidades, combinación de memorias, etc.).
+Haciendo un analisis de las variables, estas pueden representar entradas de catálogo pertenecientes a las diferentes tiendas, de este data set existen versiones “uncleaned/cleaned”: conjuntos **raspados** de tiendas online y luego **limpiados/procesados por la comunidad** (tipos, unidades, combinación de memorias, etc.). Por lo tanto es un conjunto de datos manipulado y modificado multiples veces y no se define un origen principal para este.
 
 - **Referencias**  
-  - GitHub · *múltiples repos* (+2)  
-  - Kaggle · *conjuntos similares* (+2)
+ 
+  - Kaggle · https://www.kaggle.com/muhammetvarl, https://www.kaggle.com/datasets/muhammetvarl/laptop-price
 
 ---
 
