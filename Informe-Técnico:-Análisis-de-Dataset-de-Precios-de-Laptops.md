@@ -129,7 +129,7 @@ El entrenamiento de cada modelo está incluido también en [DNN.py](https://gith
 
 ## Tabla Comparativa
 
-![Tabla Comparativa](https://github.com/jjvasquezg/Entrega2-IA/tree/main/Media/DNN/Comparative.png) 
+![Tabla Comparativa](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/DNN/Comparative.png) 
 
 ## ¿Cuál modelo tuvo mejor desempeño?
 
@@ -179,7 +179,7 @@ Seleccionariamos el modelo Random Forest para producción por las siguientes raz
 
 ## Resultado
 
-![Test](https://github.com/jjvasquezg/Entrega2-IA/tree/main/Media/DNN/Test.png)
+![Test](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/DNN/Test.png)
 
 ## ¿El resultado tiene sentido?
 
