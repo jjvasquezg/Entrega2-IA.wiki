@@ -114,6 +114,77 @@ Este análisis establece las bases para una modelización efectiva y guía decis
 
 ---
 
+# 3) Procesamiento de datos
+
+Todo el procesamiento se encuentra en el código [DNN.py](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Codes/DNN.py).  
+Durante el desarrollo del proyecto, se aplicaron buenas prácticas para preparar los datos antes del entrenamiento de los modelos. Esto incluyó el tratamiento de datos faltantes, la conversión adecuada de información categórica y la adaptación de las variables para facilitar su análisis. Además, se diseñó un flujo automatizado para procesar los datos de forma coherente, utilizando herramientas apropiadas.
+
+El conjunto de datos fue cuidadosamente dividido en subconjuntos para entrenamiento, validación y prueba, siguiendo una estrategia que permite evaluar adecuadamente el desempeño de los modelos.
+
+---
+
+# 4) Entrenamiento de modelos
+
+El entrenamiento de cada modelo está incluido también en [DNN.py](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Codes/DNN.py).
+
+## Tabla Comparativa
+
+![Tabla Comparativa](https://github.com/jjvasquezg/Entrega2-IA/tree/main/Media/DNN/Comparative.png) 
+
+## ¿Cuál modelo tuvo mejor desempeño?
+
+- El mejor modelo en general es el Random Forest, ya que presenta el mejor equilibrio entre error y capacidad de generalización:
+
+- RMSE más bajo en validación (224.60)
+
+- Mayor R² en validación (0.868)
+
+- Aunque su RMSE de test (348.98) no es el más bajo absoluto, su R² de test (0.786) es comparable con el DNN (0.792), y su comportamiento general es más estable.
+
+## ¿Alguno presentó overfitting o underfitting? ¿Cómo lo detectó?
+
+Random Forest muestra señales leves de overfitting:
+
+- Su R² de entrenamiento es 0.9739, muy alto. Pero en validación y test baja a ~0.86 y ~0.79, lo que indica una pequeña caída, típica del sobreajuste.
+
+- DNN tiene peor desempeño en validación (R² = 0.741) que en entrenamiento (R² = 0.869), lo que sugiere que:
+
+- También sufre de overfitting, posiblemente más pronunciado.
+
+- El modelo no generaliza tan bien como el Random Forest.
+
+- kNN tiene un desempeño más parejo entre entrenamiento y validación/test, pero con valores de R² más bajos (especialmente en test: 0.737), lo cual no indica overfitting, sino que el modelo es menos expresivo o flexible (podría considerarse como leve underfitting en este contexto).
+
+## ¿Cuál seleccionaría para producción y por qué?
+
+Seleccionariamos el modelo Random Forest para producción por las siguientes razones:
+
+- Mejor rendimiento global (menor error y mayor R² en validación y test).
+
+- Balance entre capacidad predictiva y generalización.
+
+- Robustez y facilidad de interpretación: permite obtener importancia de variables, es menos sensible al escalado y al ruido.
+
+- Rendimiento aceptable en test, indicando que generaliza bien a datos no vistos.
+
+---
+
+# 5) Prueba con muestra artificial
+
+## Datos creados
+
+| Company   | TypeName   | Inches | Cpu                  |   Ram_GB | Memory     | Gpu             | OpSys      |   Weight_kg |   ScreenWidth |   ScreenHeight | Touchscreen |
+|:----------|:-----------|:-------|:---------------------|----------:|:------------|:----------------|:-----------|-------------:|---------------:|----------------:|:-------------|
+| Dell      | Gaming     |   15.6 | Intel Core i7 2.8GHz |        16 | 512GB SSD   | Nvidia GTX 1050 | Windows 10 |         2.50 |           1920 |            1080 | False        |
+
+## Resultado
+
+![Test](https://github.com/jjvasquezg/Entrega2-IA/tree/main/Media/DNN/Test.png)
+
+## ¿El resultado tiene sentido?
+
+## ¿Qué pasaría si modificara una o más variables de la muestra?
+
 # 6) Validación: K-Fold y LOOCV
 
 ## K-Fold Cross-Validation
