@@ -117,9 +117,10 @@ Este análisis establece las bases para una modelización efectiva y guía decis
 # 3) Procesamiento de datos
 
 Todo el procesamiento se encuentra en el código [DNN.py](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Codes/DNN.py).  
-Durante el desarrollo del proyecto, se aplicaron buenas prácticas para preparar los datos antes del entrenamiento de los modelos. Esto incluyó el tratamiento de datos faltantes, la conversión adecuada de información categórica y la adaptación de las variables para facilitar su análisis. Además, se diseñó un flujo automatizado para procesar los datos de forma coherente, utilizando herramientas apropiadas.
 
-El conjunto de datos fue cuidadosamente dividido en subconjuntos para entrenamiento, validación y prueba, siguiendo una estrategia que permite evaluar adecuadamente el desempeño de los modelos.
+- Durante el desarrollo del proyecto, se aplicaron buenas prácticas para preparar los datos antes del entrenamiento de los modelos. Esto incluyó el tratamiento de datos faltantes, la conversión adecuada de información categórica y la adaptación de las variables para facilitar su análisis. Además, se diseñó un flujo automatizado para procesar los datos de forma coherente, utilizando herramientas apropiadas.
+
+- El conjunto de datos fue cuidadosamente dividido en subconjuntos para entrenamiento, validación y prueba, siguiendo una estrategia que permite evaluar adecuadamente el desempeño de los modelos.
 
 ---
 
