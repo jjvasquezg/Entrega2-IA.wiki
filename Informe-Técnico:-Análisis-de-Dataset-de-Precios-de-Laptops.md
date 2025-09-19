@@ -183,7 +183,27 @@ Seleccionariamos el modelo Random Forest para producción por las siguientes raz
 
 ## ¿El resultado tiene sentido?
 
+Sí, el resultado es coherente con el mercado y con lo aprendido por el modelo:
+
+- Marca Dell → está en un rango medio-alto de precios, no tan caro como Apple o Razer, pero tampoco tan barato como Acer o Lenovo de gama baja.
+
+- Gaming + i7 + 16GB RAM + GPU dedicada (GTX 1050) + SSD → estas características empujan el precio hacia un segmento superior a los notebooks comunes (500–900 €).
+
+- Resolución Full HD y peso de 2.5kg → son estándar en portátiles gaming de gama media.
+
+- Precio cercano a 1400 € resulta consistente: no tan alto como un portátil premium con GPU más potente, ni tan bajo como un notebook de entrada.
+
 ## ¿Qué pasaría si modificara una o más variables de la muestra?
+
+El modelo ajustaría la predicción en función de las características:
+
+- RAM (ej. subir de 16GB → 32GB): El precio aumentaría, ya que se vio una relación casi monótona entre RAM y precio.
+
+- Pantalla (ej. 1920x1080 → 3840x2160 4K): El precio subiría de forma significativa, porque tu análisis mostró fuerte correlación entre resolución y precio.
+
+- Marca (ej. Dell → Apple o Razer): El precio se dispararía, incluso sin cambiar especificaciones técnicas, porque la marca influye en el valor medio.
+
+- Peso (ej. 2.5kg → 1.3kg ultrabook): El impacto sería pequeño, pero los equipos más ligeros con especificaciones altas suelen ser más caros (ej. ultrabooks premium).
 
 # 6) Validación: K-Fold y LOOCV
 
