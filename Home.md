@@ -65,7 +65,7 @@ El análisis exploratorio de datos (EDA) fue realizado sobre el dataset proporci
 
 ![Distribución OpSys](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/EDA/Figure_4.png)
 
-- **OpSys**: Windows 10 domina, seguido por No OS y MacOS.
+- **OpSys**: Windows 10 domina, seguido por No OS y Linux.
 
 Estas variables categóricas son clave para codificación (one-hot, target encoding) en tareas de ML.
 
