@@ -195,15 +195,23 @@ Sí, el resultado es coherente con el mercado y con lo aprendido por el modelo:
 
 ## ¿Qué pasaría si modificara una o más variables de la muestra?
 
-El modelo ajustaría la predicción en función de las características:
+El modelo ajustaría la predicción en función de las características (Los ejemplos a continuación se hicieron cambiando solo la variable mencionada, no es acumulativo):
 
-- RAM (ej. subir de 16GB → 32GB): El precio aumentaría, ya que se vio una relación casi monótona entre RAM y precio.
+- RAM (ej. subir de 16GB → 32GB): El precio se dispara, ya que se vio una relación bastante alta entre RAM y precio.
+
+![Test_Ram](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/DNN/Test_Ram.png)
 
 - Pantalla (ej. 1920x1080 → 3840x2160): El precio subiría de forma significativa, porque el análisis mostró fuerte correlación entre resolución y precio.
 
-- Marca (ej. Dell → Razer): El precio se dispararía, incluso sin cambiar especificaciones técnicas, porque la marca influye en el valor medio.
+![Test_Screen](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/DNN/Test_Screen.png)
+
+- Marca (ej. Dell → Razer): El precio aumentaría considerablemente, incluso sin cambiar especificaciones técnicas, porque la marca influye en el valor medio.
+
+![Test_Company](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/DNN/Test_Company.png)
 
 - Peso (ej. 2.5kg → 1.3kg): El impacto sería pequeño, pero los equipos más ligeros con especificaciones altas suelen ser más caros (ej. ultrabooks premium).
+
+![Test_Weight](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/DNN/Test_Weight.png)
 
 # 6) Validación: K-Fold y LOOCV
 
