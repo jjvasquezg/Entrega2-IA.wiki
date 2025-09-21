@@ -128,6 +128,16 @@ Todo el procesamiento se encuentra en el código [DNN.py](https://github.com/jjv
 
 El entrenamiento de cada modelo está incluido también en [DNN.py](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Codes/DNN.py).
 
+Los parámetros seleccionados representan un punto de partida sólido para el entrenamiento de los modelos: 
+
+- En el caso de **kNN**, el uso de `n_neighbors=5` junto con `weights='distance'` permite asignar mayor relevancia a los vecinos más cercanos, reduciendo el impacto del ruido y mejorando la capacidad de generalización.  
+
+- Para el **Random Forest**, la elección de `n_estimators=200` equilibra precisión y eficiencia computacional, asegurando suficiente diversidad entre árboles sin generar un costo excesivo de entrenamiento.  
+
+- Finalmente, en la **DNN**, la combinación de inicialización *He Normal*, capas con **BatchNormalization**, activaciones **ReLU**, regularización mediante **Dropout** y **L2**, junto con un **learning rate de 0.01**, **batch_size=128** y **200 épocas**, proporciona un entrenamiento estable y controlado frente al sobreajuste.  
+
+Si bien estos hiperparámetros pueden no ser los óptimos globales, constituyen configuraciones coherentes con la naturaleza del dataset y sirven como base confiable.
+
 ## Tabla Comparativa
 
 ![Tabla Comparativa](https://github.com/jjvasquezg/Entrega2-IA/blob/main/Media/DNN/Comparative.png) 
